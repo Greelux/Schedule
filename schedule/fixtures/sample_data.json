@@ -1,0 +1,15 @@
+[
+  {"model": "schedule.teacher", "pk": 1, "fields": {"full_name": "Олена Петренко"}},
+  {"model": "schedule.teacher", "pk": 2, "fields": {"full_name": "Ігор Шевченко"}},
+  {"model": "schedule.teacher", "pk": 3, "fields": {"full_name": "Марина Коваленко"}},
+  {"model": "schedule.subject", "pk": 1, "fields": {"title": "Python"}},
+  {"model": "schedule.subject", "pk": 2, "fields": {"title": "Django"}},
+  {"model": "schedule.subject", "pk": 3, "fields": {"title": "HTML/CSS"}},
+  {"model": "schedule.subject", "pk": 4, "fields": {"title": "Бази даних"}},
+  {"model": "schedule.lesson", "pk": 1, "fields": {"day": "monday", "subject": 1, "teacher": 1, "classroom": "305", "start_time": "09:00:00", "end_time": "10:20:00", "notes": "Повторення функцій", "is_cancelled": false}},
+  {"model": "schedule.lesson", "pk": 2, "fields": {"day": "monday", "subject": 2, "teacher": 2, "classroom": "212", "start_time": "10:40:00", "end_time": "12:00:00", "notes": "Створення views", "is_cancelled": false}},
+  {"model": "schedule.lesson", "pk": 3, "fields": {"day": "tuesday", "subject": 3, "teacher": 3, "classroom": "108", "start_time": "09:00:00", "end_time": "10:20:00", "notes": "Flexbox", "is_cancelled": false}},
+  {"model": "schedule.lesson", "pk": 4, "fields": {"day": "wednesday", "subject": 4, "teacher": 2, "classroom": "214", "start_time": "10:40:00", "end_time": "12:00:00", "notes": "SQL-запити", "is_cancelled": true}},
+  {"model": "schedule.lesson", "pk": 5, "fields": {"day": "thursday", "subject": 2, "teacher": 2, "classroom": "212", "start_time": "12:20:00", "end_time": "13:40:00", "notes": "Models та ORM", "is_cancelled": false}},
+  {"model": "schedule.lesson", "pk": 6, "fields": {"day": "friday", "subject": 1, "teacher": 1, "classroom": "305", "start_time": "09:00:00", "end_time": "10:20:00", "notes": "Практична робота", "is_cancelled": false}}
+]

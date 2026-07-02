@@ -1,0 +1,19 @@
+{% extends 'schedule/base.html' %}
+
+{% block title %}Головна{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>{{ group_name }}</h2>
+    <p><strong>Поточний тиждень:</strong> {{ current_week }}</p>
+</section>
+
+<section class="card">
+    <h2>Швидкі посилання</h2>
+    <div class="day-links">
+        {% for key, name in days.items %}
+            <a href="{% url 'schedule:day_schedule' key %}">{{ name }}</a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

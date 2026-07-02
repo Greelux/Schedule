@@ -1,0 +1,42 @@
+{% extends 'schedule/base.html' %}
+
+{% block title %}Розклад на тиждень{% endblock %}
+
+{% block content %}
+<h2>Розклад на тиждень</h2>
+
+{% for day in schedule_by_day %}
+<section class="card">
+    <h3><a href="{% url 'schedule:day_schedule' day.key %}">{{ day.name }}</a></h3>
+
+    {% if day.lessons %}
+        <table>
+            <thead>
+            <tr>
+                <th>№</th>
+                <th>Час</th>
+                <th>Предмет</th>
+                <th>Викладач</th>
+                <th>Аудиторія</th>
+                <th>Статус</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for lesson in day.lessons %}
+                <tr class="{% if lesson.is_cancelled %}cancelled{% endif %}">
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ lesson.start_time|time:"H:i" }} — {{ lesson.end_time|time:"H:i" }}</td>
+                    <td><a href="{% url 'schedule:lesson_detail' lesson.pk %}">{{ lesson.subject }}</a></td>
+                    <td>{{ lesson.teacher }}</td>
+                    <td>{{ lesson.classroom }}</td>
+                    <td>{% if lesson.is_cancelled %}Скасовано{% else %}За планом{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="muted">Вихідний</p>
+    {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

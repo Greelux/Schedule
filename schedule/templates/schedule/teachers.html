@@ -1,0 +1,28 @@
+{% extends 'schedule/base.html' %}
+
+{% block title %}Викладачі{% endblock %}
+
+{% block content %}
+<h2>Викладачі</h2>
+
+<section class="card">
+    <table>
+        <thead>
+        <tr>
+            <th>Викладач</th>
+            <th>Предмети</th>
+            <th>Кількість пар</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for row in rows %}
+            <tr>
+                <td>{{ row.teacher.full_name }}</td>
+                <td>{{ row.subjects|join:", "|default:'—' }}</td>
+                <td>{{ row.lesson_count }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

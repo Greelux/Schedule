@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Розклад занять{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'schedule/css/style.css' %}">
+</head>
+<body>
+<header class="header">
+    <h1>Розклад занять</h1>
+    <nav>
+        <a href="{% url 'schedule:home' %}">Головна</a>
+        <a href="{% url 'schedule:week_schedule' %}">Тиждень</a>
+        <a href="{% url 'schedule:teachers' %}">Викладачі</a>
+    </nav>
+</header>
+
+<div class="layout">
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <aside class="sidebar">
+        <h2>Сьогодні</h2>
+
+        {% if sidebar_current_lesson %}
+            <div class="current-box">
+                <strong>Поточне заняття:</strong><br>
+                {{ sidebar_current_lesson.subject }}<br>
+                {{ sidebar_current_lesson.start_time|time:"H:i" }} — {{ sidebar_current_lesson.end_time|time:"H:i" }}
+            </div>
+        {% else %}
+            <div class="current-box muted">Зараз немає заняття</div>
+        {% endif %}
+
+        <h3>Розклад на сьогодні</h3>
+        {% if sidebar_today_lessons %}
+            <ul class="sidebar-list">
+                {% for lesson in sidebar_today_lessons %}
+                    <li class="{% if lesson.is_cancelled %}cancelled{% endif %}">
+                        {{ lesson.start_time|time:"H:i" }} — {{ lesson.subject }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="muted">Вихідний</p>
+        {% endif %}
+    </aside>
+</div>
+</body>
+</html>

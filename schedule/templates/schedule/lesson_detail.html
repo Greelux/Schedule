@@ -1,0 +1,15 @@
+{% extends 'schedule/base.html' %}
+
+{% block title %}Деталі пари{% endblock %}
+
+{% block content %}
+<section class="card detail-card {% if lesson.is_cancelled %}cancelled{% endif %}">
+    <h2>{{ lesson.subject }}</h2>
+    <p><strong>День:</strong> {{ lesson.get_day_display }}</p>
+    <p><strong>Викладач:</strong> {{ lesson.teacher }}</p>
+    <p><strong>Аудиторія:</strong> {{ lesson.classroom }}</p>
+    <p><strong>Час:</strong> {{ lesson.start_time|time:"H:i" }} — {{ lesson.end_time|time:"H:i" }}</p>
+    <p><strong>Нотатки:</strong> {{ lesson.notes|default:'Немає нотаток' }}</p>
+    <p><strong>Статус:</strong> {% if lesson.is_cancelled %}Скасовано{% else %}За планом{% endif %}</p>
+</section>
+{% endblock %}
